@@ -75,8 +75,8 @@ impl<'a, A: AsciiArmor> Display for DisplayAsciiArmored<'a, A> {
         let data = base85::encode(&data);
         #[cfg(feature = "baid64")]
         let data = {
-            use baid64::base64::Engine;
-            baid64::base64::prelude::BASE64_STANDARD.encode(&data)
+            use base64::Engine;
+            base64::prelude::BASE64_STANDARD.encode(&data)
         };
         let mut data = data.as_str();
         while data.len() >= 80 {
@@ -240,10 +240,8 @@ pub trait AsciiArmor: Sized {
         let data = base85::decode(&armor).map_err(|_| ArmorParseError::Base85)?;
         #[cfg(feature = "baid64")]
         let data = {
-            use baid64::base64::Engine;
-            baid64::base64::prelude::BASE64_STANDARD
-                .decode(&armor)
-                .map_err(|_| ArmorParseError::Base64)?
+            use base64::Engine;
+            base64::prelude::BASE64_STANDARD.decode(&armor).map_err(|_| ArmorParseError::Base64)?
         };
         if let Some(checksum) = checksum {
             let checksum =
