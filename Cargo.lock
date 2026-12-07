@@ -240,6 +240,9 @@ name = "rgb-ascii-armor"
 version = "1.0.6"
 dependencies = [
  "amplify",
+ "amplify_derive",
+ "amplify_num",
+ "amplify_syn",
  "baid64",
  "base85",
  "rgb-strict-encoding",
