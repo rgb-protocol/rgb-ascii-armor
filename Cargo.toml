@@ -48,3 +48,4 @@ strict = [
 
 [patch.crates-io]
 rgb-strict-encoding = { git = "https://github.com/rgb-protocol/rgb-strict-encoding", rev = "2f490f0" }
+rgb-baid64 = { git = "https://github.com/rgb-protocol/rgb-baid64", rev = "b048d48" }
